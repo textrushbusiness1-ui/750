@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>750 Mods</title>
+<meta name="claude:search" content="Concept storefront for 750 Mods, a parts brand for street-legal e-bikes such as Super73, P-51, Juiced and Macfox. The front page shows a photo of a modified bike over a giant outlined 750 MODS wordmark; visitors filter a small sample catalog by bike and part type, open a page for each part, design a custom number plate with their own number and lettering, add parts to a build list and walk through a demo checkout that takes no payment. Black and white throughout, with a floating pill nav, slanted condensed logo and soft grey cards. An e-bike mod shop demo.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0C'/%3E%3Ctext x='31' y='42' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='900' font-style='italic' font-size='30' fill='%23fff'%3E750%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: black and white only. Centered hero with the rider's bike photo over a giant outlined wordmark; pills and soft grey tiles below. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#0B0B0C;--mute:#5F6062;--line:#E3E3E3;--accent:#0B0B0C;--soft:#F1F1F1;
+--display:"Sora","Avenir Next","Segoe UI",sans-serif;--body:"Manrope","Segoe UI",Helvetica,Arial,sans-serif;--logo:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0C;--surface:#141415;--ink:#F5F5F5;--mute:#A1A1A4;--line:#2A2A2C;--accent:#F5F5F5;--soft:#1C1C1E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0C;--surface:#141415;--ink:#F5F5F5;--mute:#A1A1A4;--line:#2A2A2C;--accent:#F5F5F5;--soft:#1C1C1E;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.kicker{font:600 13px/1 var(--body);letter-spacing:.04em;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:12px;z-index:20;margin-top:12px}
+.bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px}
+.mark{font:italic 800 30px/1 var(--logo);letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.mark em{font-style:normal;color:var(--accent)}
+.bar nav{display:flex;gap:4px}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 13px;border-radius:999px;color:var(--mute)}
+.bar nav a:hover{color:var(--ink);background:var(--soft)}
+.buildbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px}
+.buildbtn span{margin-left:8px;opacity:.7;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.bar{border-radius:22px;padding:12px 14px}.bar nav a{padding:9px 8px}}
+</style>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="mark" href="#top" aria-label="750 Mods, home">750 MODS</a>
+    <nav aria-label="Sections"><a href="#shop">Parts</a><a href="#rule">Our rule</a></nav>
+    <button class="buildbtn" id="openBuild" type="button" aria-controls="build" aria-expanded="false">Build list<span id="count">0</span></button>
+  </div></div>
+</header>
+
+<style>
+.hero{padding:40px 0 0;text-align:center;overflow:hidden}
+.hero .tagline{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--mute)}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:700;margin:0 0 26px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.cta{display:inline-block;border:0;font-size:17px;background:var(--ink);color:var(--bg);text-decoration:none;padding:15px 26px;border-radius:999px;font-weight:700;transition:transform .15s}
+.cta.alt{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cta:hover{transform:translateY(-2px)}
+.stage{position:relative;display:grid;place-items:center}
+.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:italic 800 clamp(150px,27vw,400px)/.8 var(--logo);letter-spacing:-.01em;text-transform:none;color:transparent;-webkit-text-stroke:2px var(--ink);pointer-events:none;user-select:none}
+.shot{position:relative;margin:0;width:min(640px,94vw)}
+.shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.28))}
+.strip{margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;font-size:14px;font-weight:600}
+.strip div{display:flex;gap:56px;width:max-content;padding-left:56px;animation:slide 30s linear infinite}
+.strip span{white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="tagline">Parts for Super73, P-51, Juiced and Macfox</p>
+    <h1>Mod it loud.<br>Keep it legal.</h1>
+    <div class="btns">
+      <button class="cta" id="shopBtn" type="button" aria-haspopup="dialog">Shop parts</button>
+      <a class="cta alt" href="#shop">Shop all</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="ghost" aria-hidden="true">750 MODS</div>
+    <figure class="shot"><img src="bike-cut.png" alt="A modified Super73 with a moto seat and front number plate" width="1010" height="1026"></figure>
+  </div>
+  <div class="strip">
+    <div>
+      <span>Parts for Super73, P-51, Juiced and Macfox</span><span>Plug-and-play fitment</span><span>No speed unlocks</span><span>Demo store, no real orders</span>
+      <span aria-hidden="true">Parts for Super73, P-51, Juiced and Macfox</span><span aria-hidden="true">Plug-and-play fitment</span><span aria-hidden="true">No speed unlocks</span><span aria-hidden="true">Demo store, no real orders</span>
+    </div>
+  </div>
+</section>
+
+<style>
+section.block{padding:48px 0;scroll-margin-top:70px}
+.block h2{font-size:clamp(32px,4.4vw,52px);margin:12px 0 24px}
+.filters{display:grid;gap:12px;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row label{font-size:13px;font-weight:700;color:var(--mute);width:44px}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;transition:border-color .15s}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sample{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:12px 16px;margin-bottom:20px;font-size:14.5px}
+.sample b{color:var(--accent);font-weight:700}
+.count{font-size:14px;color:var(--mute);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:10px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(15,17,20,.35)}
+.art{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.art svg{width:38%;height:auto;opacity:.82}
+.body{padding:14px 8px 6px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:12.5px;font-weight:700;color:var(--accent)}
+.card h3{font:600 19px/1.2 var(--display);letter-spacing:-.02em}
+.note{font-size:14.5px;line-height:1.4;color:var(--mute);margin:0}
+.fits{font-size:12.5px;color:var(--mute);margin-top:auto;padding-top:8px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.price{font:600 22px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.add{background:var(--soft);border:1px solid transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.add:hover{border-color:var(--ink)}
+.add.in{background:var(--ink);color:var(--bg)}
+.empty{padding:28px 0;color:var(--mute)}
+</style>
+<section class="block" id="shop">
+  <div class="wrap">
+    <div class="kicker">The catalog</div>
+    <h2>Find parts for your bike</h2>
+    <div class="filters">
+      <div class="row" id="makes" role="group" aria-label="Bike"><label>Bike</label></div>
+      <div class="row" id="cats" role="group" aria-label="Part type"><label>Type</label></div>
+    </div>
+    <div class="sample"><b>Sample catalog</b><span>Fitment labels are placeholders, and so are the pod light and horn kit prices. Confirm each with your suppliers before you list it.</span></div>
+    <p class="count" id="showing">4 parts for all bikes</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rules div{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.rules h3{font-size:21px;margin-bottom:8px}
+.rules p{margin:0;color:var(--mute);font-size:15.5px}
+#rule h2{max-width:18ch}
+@media (max-width:760px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="block" id="rule">
+  <div class="wrap">
+    <div class="kicker">Our one rule</div>
+    <h2>If it changes your class, we don't stock it.</h2>
+    <div class="rules">
+      <div><h3>No speed unlocks</h3><p>No derestrict controllers, no off-road-only firmware, no motor swaps. Those turn a bicycle into an unregistered moped.</p></div>
+      <div><h3>Plug and play first</h3><p>Lights, ignitions and throttles come with the harness for your bike, so nothing needs cutting or splicing.</p></div>
+      <div><h3>Fitment by bike</h3><p>Every part is listed against the make and model it bolts to, with the hardware it needs in the same box.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+[hidden]{display:none!important}
+.back{display:inline-block;font-weight:600;font-size:15px;color:var(--mute);text-decoration:none;margin-bottom:18px}
+.back:hover{color:var(--ink)}
+.pagetitle{font-size:clamp(32px,4.4vw,52px);margin:0 0 20px}
+.btns.left{justify-content:flex-start;margin:0}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+.shot2{aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.shot2 img{width:100%;height:100%;object-fit:cover;display:block}
+.shot2 svg{width:34%;height:auto;opacity:.82}
+.pd h1{font-size:clamp(30px,4vw,46px);margin:8px 0 14px}
+.pd .price{font-size:30px}
+.pd .lead{color:var(--mute);margin:14px 0}
+.pd ul{padding-left:20px;margin:0 0 16px;font-size:15.5px}
+.pd .fits{margin:0 0 20px;padding:0;font-size:13.5px}
+.more h2{font-size:26px;margin:48px 0 18px}
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--surface)}
+.box h2{font-size:21px;margin:0 0 14px}
+.box+.box{margin-top:14px}
+.box.narrow{max-width:560px;margin-bottom:20px}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:700;color:var(--mute)}
+.fld input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.hint{margin:0;font-size:14px;color:var(--mute)}
+.hint.center{text-align:center;margin-top:10px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lines b{font-weight:700;font-size:15.5px;line-height:1.3}
+.lines .p{font:600 16px/1.3 var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.lines small{font-size:12.5px;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;padding:0}
+.qty button:hover{border-color:var(--ink)}
+.tot{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:15px;color:var(--mute)}
+.tot.big{font:600 24px/1 var(--display);letter-spacing:-.02em;color:var(--ink);padding-top:16px;font-variant-numeric:tabular-nums}
+.place{width:100%;margin-top:18px;cursor:pointer}
+.pill.sm{padding:7px 13px;font-size:14px}
+.optrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.optrow span{font-size:13px;font-weight:700;color:var(--mute);margin-right:4px}
+.rev{margin-top:48px;max-width:720px}
+.rev h2{font-size:26px;margin:0 0 14px}
+.rev .empty{padding:0 0 16px}
+.revlist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.revlist li{border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.revlist b{margin-right:8px}.revlist small{color:var(--mute);font-size:12.5px}.revlist p{margin:6px 0 0;font-size:15.5px}
+.stars{font-size:17px;letter-spacing:2px;margin-bottom:4px}.stars span{color:var(--line)}
+.revform h3{font-size:19px;margin:0 0 12px}
+.revform select,.revform textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+.revform textarea{resize:vertical}
+.revform .cta{cursor:pointer}.revform .hint{margin-top:12px;font-size:13px}
+#plateSvg{opacity:1;display:block}
+.viewtabs{display:flex;gap:8px;margin-top:10px}
+.pb{border:1px solid var(--line);border-radius:20px;padding:14px 16px 14px;margin:0 0 20px;min-width:0}
+.pb legend{font:600 16px/1 var(--display);letter-spacing:-.02em;padding:0 6px}
+.pb .fld input{text-transform:uppercase;font-weight:600}
+.pbrow{display:grid;gap:0 10px}.pbrow.a{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.pbrow.b{grid-template-columns:1fr 1fr}
+.pbopts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:2px 0 12px}
+.pbopts div{display:flex;align-items:center;gap:6px}
+.pbopts span{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
+.pb .hint{font-size:13px}
+.cust{display:block;font-weight:500;font-size:12.5px;line-height:1.4;color:var(--mute);margin-top:3px}
+@media (max-width:760px){.pd,.co{grid-template-columns:1fr}.pd{gap:20px}.three{grid-template-columns:1fr}}
+</style>
+<style>
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.16)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+.buildbtn span{display:inline-block}
+.buildbtn span.bump{animation:bump .45s cubic-bezier(.3,1.4,.5,1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);animation:rise .3s cubic-bezier(.2,1.2,.4,1);max-width:calc(100% - 32px)}
+.toast svg{width:18px;height:18px;flex:none}
+.bit{position:fixed;z-index:60;pointer-events:none;left:0;top:0;will-change:transform,opacity}
+.donemark{width:84px;height:84px;margin-bottom:18px;color:var(--ink);animation:ring .5s cubic-bezier(.3,1.4,.5,1)}
+.donemark path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .35s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.donemark path{stroke-dashoffset:0}}
+</style>
+<main id="page" hidden></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<style>
+footer{padding:24px 0 48px;font-size:13.5px;color:var(--mute)}
+footer .wrap{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:24px}
+footer p{margin:0;max-width:88ch}
+</style>
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">750 Mods</strong> is a concept brand. This page is a demo storefront. Its checkout is a preview and does not take payment or real orders.</p>
+    <p>Independent and not affiliated with Super73, P-51 Bikes, Juiced Bikes, Macfox or Baja Designs. Their names appear only to describe the parts and which bikes they fit.</p>
+    <p>E-bike class rules differ by state and city. Check local law before you ride or modify.</p>
+  </div>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(8,9,12,.4);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));z-index:31;background:var(--surface);border:1px solid var(--line);border-radius:28px;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .25s,visibility .25s}
+.drawer.on{transform:none;visibility:visible}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 12px}
+.drawer h2{font-size:26px}
+.x{background:var(--soft);border:0;border-radius:50%;width:38px;height:38px;font-size:20px;line-height:1}
+.items{flex:1;overflow:auto;padding:0 22px;list-style:none;margin:0}
+.items li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.items b{font-weight:700;font-size:15.5px;line-height:1.3}
+.items .p{font:600 16px/1.3 var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.items small{font-size:12.5px;color:var(--mute)}
+.rm{background:none;border:0;padding:0;font-size:12.5px;color:var(--accent);text-decoration:underline;text-align:right}
+.items .none{display:block;color:var(--mute);border:0;padding:20px 0}
+.sum{padding:16px 22px 22px}
+.sum div{display:flex;justify-content:space-between;align-items:baseline;font:600 26px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sum button{width:100%;margin-top:14px;padding:15px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;font-weight:700}
+.sum button:disabled{background:var(--soft);color:var(--mute);cursor:not-allowed}
+.sum p{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
+</style>
+<style>
+.pick{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(8,9,12,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.pick.on{opacity:1;visibility:visible}
+.pickbox{width:min(960px,100%);max-height:100%;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:24px;transform:translateY(12px);transition:transform .2s}
+.pick.on .pickbox{transform:none}
+.pickhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.pickhead h2{font-size:clamp(26px,4vw,36px)}
+.pickhead p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.opt{text-align:left;background:var(--soft);border:1px solid transparent;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:border-color .15s,transform .15s,background .15s}
+.opt:hover{border-color:var(--accent);background:var(--surface);transform:translateY(-3px)}
+.opt b{font:600 26px/1.05 var(--display);letter-spacing:-.03em}
+.opt span{font-size:14px;line-height:1.5;color:var(--mute)}
+.opt i{font-style:normal;font-weight:700;font-size:14px;color:var(--accent);margin-top:auto}
+.skip{display:block;margin:16px auto 0;background:none;border:0;color:var(--mute);font-size:14.5px;font-weight:600;text-decoration:underline}
+@media (max-width:860px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.opt{min-height:0}}
+</style>
+<div class="pick" id="pick" aria-hidden="true">
+  <div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <div class="pickhead">
+      <div><h2 id="pickTitle">What are you riding?</h2><p>Pick your bike and we'll show the parts that fit it.</p></div>
+      <button class="x" id="closePick" type="button" aria-label="Close bike picker">×</button>
+    </div>
+    <div class="opts" id="opts">
+      <button class="opt" type="button" data-make="s73"><b>Super73</b><span>S-Series<br>R-Series<br>Z-Series</span><i>Shop Super73 parts</i></button>
+      <button class="opt" type="button" data-make="p51"><b>P-51</b><span>Bullet<br>Ace<br>Ranger</span><i>Shop P-51 parts</i></button>
+      <button class="opt" type="button" data-make="juiced"><b>Juiced</b><span>Scrambler Hardtail<br>Scrambler Full Suspension<br>Scrambler Core</span><i>Shop Juiced parts</i></button>
+      <button class="opt" type="button" data-make="macfox"><b>Macfox</b><span>X1S<br>X7 and X7L<br>X2</span><i>Shop Macfox parts</i></button>
+    </div>
+    <button class="skip" type="button" data-make="all" id="skipPick">Show parts for all bikes</button>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="build" aria-label="Build list" aria-hidden="true">
+  <header><h2>Build list</h2><button class="x" id="closeBuild" type="button" aria-label="Close build list">×</button></header>
+  <ul class="items" id="items"><li class="none">Nothing here yet. Add a part to start your build.</li></ul>
+  <div class="sum">
+    <div><span>Total</span><span id="total">$0</span></div>
+    <button type="button" id="goCheckout" disabled>Checkout</button>
+    <p>Demo checkout. No payment is taken.</p>
+  </div>
+</aside>
+
+<script>
+const MAKES={all:'All bikes',s73:'Super73',p51:'P-51',juiced:'Juiced',macfox:'Macfox'};
+const CATS=['All','Lighting','Plates','Controls','Horns','Hardware'];
+const ALL=['s73','p51','juiced','macfox'];
+const P=[
+ {id:'l1',cat:'Lighting',brand:'750 Mods',name:'Plug & Play Baja Light',note:'Twin-LED light, metal mount and handlebar switch that plug together. No cutting or splicing.',price:35.99,fits:ALL,img:'p-lightkit.jpg',
+  details:['Twin-LED light with metal mount, bolt and nut','Handlebar on/off switch','Battery box, so it does not tap the bike battery','Plug-in connectors and a zip tie']},
+ {id:'l2',cat:'Lighting',brand:'750 Mods',name:'LED Pod Light',note:'Spot and flood lenses in one housing, on a metal stud mount.',price:29.99,fits:ALL,img:'p-pod.jpg',
+  details:['One 3-inch, 20W pod with spot and flood lenses','Metal bracket with stud mount','Lead with waterproof plug','12V input']},
+ {id:'p2',cat:'Plates',brand:'750 Mods',name:'Vented Number Plate',note:'Mesh vents for airflow and a moto-style front end. Add your own number and lettering.',price:25,fits:ALL,img:'p-plate.jpg',
+  details:['Plastic plate with two mesh vents','Your number plus four spots for custom lettering','Mounting hardware']},
+ {id:'c1',cat:'Controls',brand:'750 Mods',name:'Twist Throttle',note:'Full-twist moto feel. Same power, same top speed.',price:39.99,fits:ALL,img:'p-throttle.jpg',
+  details:['Full-twist throttle tube with clamp','Lead with 3-pin waterproof plug','Replaces the thumb throttle']},
+ {id:'h1',cat:'Horns',brand:'750 Mods',name:'Plug & Play Horn',note:'Horn, handlebar button and battery box with plug-in wiring.',price:24.99,fits:ALL,img:'p-horn.jpg',
+  details:['Horn with mounting bracket','Handlebar button','Battery box','Plug-in lead with 2.8mm connector']},
+ {id:'t1',cat:'Hardware',brand:'750 Mods',name:'Titanium Bolt Set',note:'Grade 5 titanium bolts for the Super73 RX, Super73 ZX or Macfox. Lighter than steel bolts.',price:99.99,fits:['s73','macfox'],img:'p-bolts.jpg',
+  options:{label:'Bike model',list:[
+   {id:'rx',make:'s73',name:'Super73 RX',details:['Full set of 25 bolts in Grade 5 (TC4) titanium','Sized for the Super73 RX','Blue-purple burnt finish']},
+   {id:'zx',make:'s73',name:'Super73 ZX',details:['Bolt set in Grade 5 (TC4) titanium','For the Super73 ZX. Bolt count and sizes to be confirmed','Blue-purple burnt finish']},
+   {id:'macfox',make:'macfox',name:'Macfox',details:['Bolt set in Grade 5 (TC4) titanium','For Macfox bikes. Models, bolt count and sizes to be confirmed','Blue-purple burnt finish']}
+  ]}}
+];
+
+const S='fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
+const ART={
+ Lighting:`<svg viewBox="0 0 80 60" ${S} aria-hidden="true"><rect x="22" y="10" width="36" height="36" rx="8"/><circle cx="40" cy="28" r="10"/><path d="M6 18l9 4M6 38l9-4M74 18l-9 4M74 38l-9-4"/></svg>`,
+ Plates:`<svg viewBox="0 0 80 60" ${S} aria-hidden="true"><path d="M22 8h36l8 30-10 16H24L14 38z"/><rect x="31" y="18" width="18" height="16" rx="4"/></svg>`,
+ Controls:`<svg viewBox="0 0 80 60" ${S} aria-hidden="true"><rect x="6" y="24" width="34" height="12" rx="6"/><path d="M40 30h14M50 24v12M54 26l20-10M14 24v12M22 24v12M30 24v12"/></svg>`,
+ Horns:`<svg viewBox="0 0 80 60" ${S} aria-hidden="true"><circle cx="40" cy="26" r="16"/><circle cx="40" cy="26" r="5"/><path d="M40 42v12M30 54h20M12 16l-6-4M12 36l-6 4M68 16l6-4M68 36l6 4"/></svg>`,
+ Hardware:`<svg viewBox="0 0 80 60" ${S} aria-hidden="true"><rect x="8" y="14" width="18" height="32" rx="3"/><path d="M26 22h44v16H26M36 22v16M44 22v16M52 22v16M60 22v16"/></svg>`
+};
+
+let state={make:'all',cat:'All',build:{},form:{},last:null,plate:null,reviews:{},draft:{},opts:{}};
+let view='home',cur=null;
+const $=i=>document.getElementById(i), money=n=>{n=Math.round(n*100)/100;return '$'+(Number.isInteger(n)?n.toLocaleString('en-US'):n.toFixed(2))};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pills=(obj,key,cur)=>obj.map(([v,t])=>`<button class="pill" type="button" data-${key}="${v}" aria-pressed="${v===cur}">${t}</button>`).join('');
+const media=p=>p.img?`<img src="${p.img}" alt="${esc(p.name)}" width="1000" height="750" loading="lazy">`:ART[p.cat];
+const fitsText=p=>'Fits '+p.fits.map(f=>MAKES[f]).join(', ');
+const lines=()=>Object.entries(state.build).map(([id,q])=>({p:P.find(p=>p.id===id),q})).filter(l=>l.p);
+const total=ls=>ls.reduce((s,l)=>s+l.p.price*l.q,0);
+const qtyBtns=l=>`<span class="qty"><button type="button" data-act="dec" data-id="${l.p.id}" aria-label="One fewer ${esc(l.p.name)}">−</button><span aria-label="Quantity">${l.q}</span><button type="button" data-act="inc" data-id="${l.p.id}" aria-label="One more ${esc(l.p.name)}">+</button></span>`;
+const optOf=p=>p.options?p.options.list.find(o=>o.id===state.opts[p.id])||p.options.list.find(o=>o.make===state.make)||p.options.list[0]:null;
+const custText=p=>p.id==='p2'?plateSummary():p.options?optOf(p).name:'';
+const lineLi=l=>`<li><b>${l.p.name}${custText(l.p)?`<small class="cust">${esc(custText(l.p))}</small>`:''}</b><span class="p">${money(l.p.price*l.q)}</span>${qtyBtns(l)}<button class="rm" type="button" data-act="rm" data-id="${l.p.id}">Remove</button></li>`;
+
+function card(p){
+  const on=!!state.build[p.id];
+  return `<article class="card" data-go="product-${p.id}"><a class="art" href="#product-${p.id}" aria-label="${esc(p.name)}, details">${media(p)}</a><div class="body"><div class="brand">${p.brand}</div><h3><a href="#product-${p.id}">${p.name}</a></h3><p class="note">${p.note}</p><div class="fits">${fitsText(p)}</div><div class="buy"><span class="price">${money(p.price)}</span><button class="add${on?' in':''}" type="button" data-act="add" data-id="${p.id}" aria-pressed="${on}">${on?'Added':'Add'}</button></div></div></article>`;
+}
+
+function render(){
+  const list=P.filter(p=>(state.cat==='All'||p.cat===state.cat)&&(state.make==='all'||p.fits.includes(state.make)));
+  $('showing').textContent=`${list.length} part${list.length===1?'':'s'} for ${state.make==='all'?'all bikes':MAKES[state.make]}`;
+  $('makes').innerHTML='<label>Bike</label>'+pills(Object.entries(MAKES),'make',state.make);
+  $('cats').innerHTML='<label>Type</label>'+pills(CATS.map(c=>[c,c]),'cat',state.cat);
+  $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No parts of this type for that bike yet.</p>';
+  const ls=lines();
+  $('count').textContent=ls.reduce((s,l)=>s+l.q,0);
+  $('total').textContent=money(total(ls));
+  $('items').innerHTML=ls.length?ls.map(lineLi).join(''):'<li class="none">Nothing here yet. Add a part to start your build.</li>';
+  $('goCheckout').disabled=!ls.length;
+  if(view!=='home')renderPage();
+}
+
+function reviewsBlock(p){
+  const rs=state.reviews[p.id]||[],d=state.draft;
+  return `<div class="rev"><h2>Reviews</h2>${rs.length?`<ul class="revlist">${rs.map(r=>`<li><div class="stars" role="img" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}<span>${'★'.repeat(5-r.stars)}</span></div><b>${esc(r.name)}</b><small>Your review · preview only</small><p>${esc(r.text)}</p></li>`).join('')}</ul>`:'<p class="empty">No reviews yet. Be the first to review this part.</p>'}<form class="revform box" id="revForm" data-id="${p.id}"><h3>Write a review</h3><div class="pbrow b"><div class="fld"><label for="rv-name">Your name</label><input id="rv-name" type="text" maxlength="40" autocomplete="name" value="${esc(d.name)}" required></div><div class="fld"><label for="rv-stars">Rating</label><select id="rv-stars">${[5,4,3,2,1].map(n=>`<option value="${n}"${+d.stars===n?' selected':''}>${n} star${n>1?'s':''}</option>`).join('')}</select></div></div><div class="fld"><label for="rv-text">Your review</label><textarea id="rv-text" rows="3" maxlength="600" required>${esc(d.text)}</textarea></div><button class="cta" type="submit">Post review</button><p class="hint">Only real customer reviews belong here. In this demo a review is a preview on your screen and is not published.</p></form></div>`;
+}
+function renderPage(){
+  const back='<a class="back" href="#shop">← All parts</a>';
+  let h='';
+  if(view==='product'){
+    const p=cur,on=!!state.build[p.id],custom=p.id==='p2';
+    h=`${back}<div class="pd">${custom?`<div><div class="shot2" id="plateTile">${plateView==='photo'?media(p):plateSVG()}</div><div class="viewtabs" role="group" aria-label="Picture"><button class="pill sm" type="button" data-pbview="design" aria-pressed="${plateView==='design'}">Your design</button><button class="pill sm" type="button" data-pbview="photo" aria-pressed="${plateView==='photo'}">Product photo</button></div></div>`:`<div class="shot2">${media(p)}</div>`}<div><div class="brand">${p.brand}</div><h1>${p.name}</h1><div class="price">${money(p.price)}</div><p class="lead">${p.note}</p><ul>${(p.options?optOf(p).details:p.details).map(d=>`<li>${d}</li>`).join('')}</ul><p class="fits">${fitsText(p)}</p>${custom?plateForm():''}${p.options?`<div class="optrow" role="group" aria-label="${p.options.label}"><span>${p.options.label}</span>${p.options.list.map(o=>`<button class="pill" type="button" data-opt="${o.id}" aria-pressed="${o===optOf(p)}">${o.name}</button>`).join('')}</div>`:''}<div class="btns left"><button class="cta" type="button" data-act="add" data-id="${p.id}" aria-pressed="${on}">${on?'Added to build list':'Add to build list'}</button>${on?'<a class="cta alt" href="#checkout">Checkout</a>':''}</div></div></div>${reviewsBlock(p)}<div class="more"><h2>More parts</h2><div class="grid">${P.filter(o=>o.id!==p.id).map(card).join('')}</div></div>`;
+  }else if(view==='checkout'){
+    const ls=lines(),f=state.form;
+    const fld=(k,label,type,ac)=>`<div class="fld"><label for="co-${k}">${label}</label><input id="co-${k}" type="${type}" autocomplete="${ac}" value="${esc(f[k])}" required></div>`;
+    h=`${back}<h1 class="pagetitle">Checkout</h1><div class="sample"><b>Demo checkout</b><span>This previews the flow only. It takes no card details, charges nothing and ships nothing.</span></div>`+
+    (ls.length?`<form class="co" id="coForm"><div><div class="box"><h2>Contact</h2>${fld('email','Email','email','email')}</div><div class="box"><h2>Shipping address</h2>${fld('name','Full name','text','name')}${fld('street','Street address','text','street-address')}<div class="three">${fld('city','City','text','address-level2')}${fld('region','State','text','address-level1')}${fld('zip','ZIP code','text','postal-code')}</div></div><div class="box"><h2>Payment</h2><p class="hint">Payment is not connected yet. A real store adds a payment provider at this step.</p></div></div><aside class="box"><h2>Your build</h2><ul class="lines">${ls.map(lineLi).join('')}</ul><div class="tot"><span>Subtotal</span><span>${money(total(ls))}</span></div><div class="tot"><span>Shipping</span><span>Not calculated in demo</span></div><div class="tot big"><span>Total</span><span>${money(total(ls))}</span></div><button class="cta place" type="submit">Place demo order</button><p class="hint center">No payment is taken.</p></aside></form>`
+      :`<p class="empty">Your build list is empty. <a href="#shop">Add a part</a> to check out.</p>`);
+  }else{
+    const o=state.last;
+    h=`<svg class="donemark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/></svg><h1 class="pagetitle">Demo order placed</h1><div class="sample"><b>Nothing was charged</b><span>This is a preview of checkout. No payment was taken and nothing will ship.</span></div><div class="box narrow"><h2>What was in your build</h2><ul class="lines">${o.items.map(i=>`<li><b>${esc(i.name)}</b><span class="p">${money(i.sum)}</span><small>Quantity ${i.q}${i.custom?' · '+esc(i.custom):''}</small></li>`).join('')}</ul><div class="tot big"><span>Total</span><span>${money(o.total)}</span></div></div><div class="btns left"><a class="cta" href="#shop">Back to parts</a></div>`;
+  }
+  $('page').innerHTML=`<section class="block"><div class="wrap">${h}</div></section>`;
+  fitPlate();
+}
+
+function go(name){try{if(location.hash.slice(1)!==name)location.hash=name}catch(e){}route(name,true)}
+function route(h=location.hash.slice(1),jump=false){
+  const prev=view;
+  cur=h.startsWith('product-')?P.find(p=>p.id===h.slice(8)):null;
+  view=cur?'product':h==='checkout'?'checkout':h==='order-placed'&&state.last?'done':'home';
+  document.querySelectorAll('.hero,#shop,#rule').forEach(e=>e.hidden=view!=='home');
+  $('page').hidden=view==='home';
+  if(view==='home'){if(jump||prev!=='home')(document.getElementById(h)||document.body).scrollIntoView({block:'start'})}
+  else{renderPage();scrollTo(0,0)}
+}
+
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(x,y,n=14,power=90){
+  if(calm())return;
+  const dark=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#0B0B0C';
+  for(let i=0;i<n;i++){
+    const b=document.createElement('i'),size=5+Math.random()*7,a=Math.random()*Math.PI*2,d=power*(.45+Math.random()*.75);
+    b.className='bit';
+    b.style.cssText=`width:${size}px;height:${i%3?size:size*2.2}px;border-radius:${i%2?'50%':'2px'};background:${i%4===0?'#9A9A9D':dark};${i%5===0?`background:transparent;border:2px solid ${dark};`:''}`;
+    document.body.appendChild(b);
+    const dx=Math.cos(a)*d,dy=Math.sin(a)*d-power*.35;
+    b.animate([{transform:`translate(${x}px,${y}px) rotate(0deg) scale(1)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) rotate(${(Math.random()*2-1)*260}deg) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x+dx*1.15}px,${y+dy+power*.6}px) rotate(${(Math.random()*2-1)*420}deg) scale(.4)`,opacity:0}],{duration:650+Math.random()*450,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=()=>b.remove();
+  }
+}
+function celebrate(){
+  const w=innerWidth;
+  [[.5,.3,40,260],[.25,.36,26,200],[.75,.36,26,200]].forEach(([fx,fy,n,p],i)=>setTimeout(()=>burst(w*fx,innerHeight*fy,n,p),i*140));
+}
+let toastT;
+function toast(msg){
+  $('toast').innerHTML=`<div class="toast"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>${msg}</span></div>`;
+  clearTimeout(toastT);toastT=setTimeout(()=>$('toast').innerHTML='',2200);
+}
+function bump(){const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+function drawer(open){
+  $('build').classList.toggle('on',open);$('scrim').classList.toggle('on',open);
+  $('build').setAttribute('aria-hidden',!open);$('openBuild').setAttribute('aria-expanded',open);
+  if(open)$('closeBuild').focus();
+}
+function setQty(id,n){n=Math.min(9,n);if(n<1)delete state.build[id];else state.build[id]=n;render()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');
+  if(!t){
+    const a=e.target.closest('a[href^="#"]'),c=e.target.closest('.card[data-go]');
+    if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}
+    else if(c&&!e.target.closest('button'))go(c.dataset.go);
+    return;
+  }
+  const id=t.dataset.id,act=t.dataset.act,q=state.build[id]||0,host=t.closest('[id]');
+  const pr=P.find(p=>p.id===id);
+  if(act==='add'&&!q&&pr?.options){
+    if(view==='home'&&state.make!=='all'&&optOf(pr).make!==state.make)delete state.opts[id];
+    state.opts[id]=optOf(pr).id;
+  }
+  setQty(id,act==='add'?(q?0:1):act==='inc'?q+1:act==='dec'?q-1:0);
+  const nb=host?.querySelector(`[data-act="${act}"][data-id="${id}"]`);nb?.focus({preventScroll:true});
+  const now=state.build[id]||0;
+  if(now>q){
+    bump();
+    if(act==='add'&&nb){nb.classList.add('pop');const r=nb.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);toast(esc(P.find(p=>p.id===id).name)+' added to your build')}
+  }
+});
+$('makes').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b){state.make=b.dataset.make;render()}});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b){state.cat=b.dataset.cat;render()}});
+$('openBuild').addEventListener('click',()=>drawer(true));
+$('closeBuild').addEventListener('click',()=>drawer(false));
+$('scrim').addEventListener('click',()=>drawer(false));
+$('goCheckout').addEventListener('click',()=>{drawer(false);go('checkout')});
+$('page').addEventListener('input',e=>{
+  const id=e.target.id||'';
+  if(id.startsWith('co-'))state.form[id.slice(3)]=e.target.value;
+  if(id.startsWith('rv-'))state.draft[id.slice(3)]=e.target.value;
+  if(id.startsWith('pb-')){
+    const k=id.slice(3),v=pbClean(e.target.value,PB_MAX[k]);
+    if(v!==e.target.value){const at=e.target.selectionStart-(e.target.value.length-v.length);e.target.value=v;try{e.target.setSelectionRange(at,at)}catch(_){}}
+    state.plate[k]=v;paintPlate();
+    const ls=lines();if(ls.length)$('items').innerHTML=ls.map(lineLi).join('');
+  }
+});
+$('page').addEventListener('click',e=>{
+  const op=e.target.closest('[data-opt]');
+  if(op&&cur){state.opts[cur.id]=op.dataset.opt;render();$('page').querySelector(`[data-opt="${op.dataset.opt}"]`)?.focus({preventScroll:true});return}
+  const o=e.target.closest('[data-pb]'),v=e.target.closest('[data-pbview]');
+  if(v){plateView=v.dataset.pbview;renderPage();$('page').querySelector(`[data-pbview="${plateView}"]`)?.focus({preventScroll:true})}
+  if(o){
+    if(o.dataset.pb==='reset')state.plate={...PLATE0};else state.plate[o.dataset.pb]=o.dataset.val;
+    plateView='design';render();
+    $('page').querySelector(o.dataset.pb==='reset'?'#pb-num':`[data-pb="${o.dataset.pb}"][data-val="${o.dataset.val}"]`)?.focus({preventScroll:true});
+  }
+});
+$('page').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='revForm'){
+    const id=e.target.dataset.id,name=$('rv-name').value.trim(),text=$('rv-text').value.trim();if(!name||!text)return;
+    (state.reviews[id]=state.reviews[id]||[]).unshift({name,text,stars:Math.max(1,Math.min(5,+$('rv-stars').value||5))});
+    state.draft={};renderPage();toast('Review added as a preview');return;
+  }
+  const ls=lines();if(!ls.length)return;
+  state.last={items:ls.map(l=>({name:l.p.name,q:l.q,sum:l.p.price*l.q,custom:custText(l.p)})),total:total(ls)};
+  state.build={};state.form={};render();go('order-placed');celebrate();
+});
+function picker(open){
+  $('pick').classList.toggle('on',open);$('pick').setAttribute('aria-hidden',!open);
+  if(open)$('opts').querySelector('.opt').focus();else $('shopBtn').focus({preventScroll:true});
+}
+function choose(make){state.make=make;state.cat='All';render();picker(false);$('shop').scrollIntoView({block:'start'})}
+$('shopBtn').addEventListener('click',()=>picker(true));
+$('closePick').addEventListener('click',()=>picker(false));
+$('pick').addEventListener('click',e=>{const b=e.target.closest('[data-make]');if(b)choose(b.dataset.make);else if(e.target===$('pick'))picker(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);if($('pick').classList.contains('on'))picker(false)}});
+addEventListener('hashchange',()=>route());
+
+
+
+/* ---------- Custom number plate builder ---------- */
+const PLATE0={num:'1',top:'750 MODS',bottom:'750 MODS',left:'',right:'',color:'white',style:'solid'};
+const PB_MAX={num:3,top:12,bottom:12,left:8,right:8};
+let plateView='design';
+const pbClean=(v,n)=>String(v??'').toUpperCase().replace(/[^A-Z0-9 .\-#&!]/g,'').slice(0,n);
+const PB_DOTS=(()=>{let s=7,o='';const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<150;i++)o+=`<circle cx="${(40+r()*320).toFixed(1)}" cy="${(28+r()*290).toFixed(1)}" r="${(.4+r()*.8).toFixed(2)}" opacity="${(.25+r()*.6).toFixed(2)}"/>`;return o})();
+const plateTrim=()=>{const c={...state.plate};for(const k in PB_MAX)c[k]=c[k].trim();return c};
+function plateSummary(){
+  const c=plateTrim(),b=[];
+  if(c.num)b.push('No. '+c.num);if(c.top)b.push('Top: '+c.top);if(c.bottom)b.push('Bottom: '+c.bottom);if(c.left)b.push('Left: '+c.left);if(c.right)b.push('Right: '+c.right);
+  b.push((c.color==='silver'?'Silver':'White')+' lettering'+(c.style==='outline'?', outline number':''));
+  return b.join(' · ');
+}
+function plateSVG(){
+  const c=plateTrim(),ink=c.color==='silver'?'#B9B9BE':'#FFFFFF',body='#0B0B0C',
+    shape='M62 34Q200 58 338 34L352 150L318 262L262 312L200 296L138 312L82 262L48 150Z',
+    t=(v,x,y,size,max,anchor)=>v?`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" data-size="${size}" data-max="${max}" fill="${ink}">${esc(v)}</text>`:'',
+    num=c.num?`<text x="198" y="250" text-anchor="middle" font-size="150" data-size="150" data-max="168" ${c.style==='outline'?`fill="${body}" stroke="${ink}" stroke-width="4"`:`fill="${ink}" stroke="${body}" stroke-width="9" paint-order="stroke"`} stroke-linejoin="round">${esc(c.num)}</text>`:'';
+  return `<svg id="plateSvg" viewBox="0 12 400 318" role="img" aria-label="Preview of your number plate: ${esc(plateSummary())}" style="width:100%;height:100%;font-family:var(--logo);font-style:italic;font-weight:800">
+<defs><pattern id="pbMesh" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="13" height="13" fill="#050506"/><path d="M0 0H13M0 0V13" stroke="#4a4a4e" stroke-width="2.2"/></pattern><clipPath id="pbClip"><path d="${shape}"/></clipPath></defs>
+<path d="${shape}" fill="${body}" stroke="${body}" stroke-width="14" stroke-linejoin="round"/>
+<path d="${shape}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.3" stroke-linejoin="round"/>
+<g clip-path="url(#pbClip)" fill="#fff">${PB_DOTS}</g>
+<path d="M66 124H334" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M70 148H178L160 256H102Z" fill="url(#pbMesh)" stroke="#2c2c2f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M330 148H222L240 256H298Z" fill="url(#pbMesh)" stroke="#2c2c2f" stroke-width="3" stroke-linejoin="round"/>
+${[[86,136],[314,136],[120,272],[280,272]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#2a2a2d" stroke="#6a6a6e" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.9" fill="#0b0b0c"/>`).join('')}
+${num}${t(c.top,200,108,42,150,'middle')}${t(c.left,66,104,17,54,'start')}${t(c.right,334,104,17,54,'end')}${t(c.bottom,200,290,27,128,'middle')}
+</svg>`;
+}
+function fitPlate(){
+  document.querySelectorAll('#plateSvg text[data-max]').forEach(el=>{
+    const size=+el.dataset.size,max=+el.dataset.max;el.setAttribute('font-size',size);
+    const w=el.getComputedTextLength();if(w>max)el.setAttribute('font-size',(size*max/w).toFixed(1));
+  });
+}
+function paintPlate(){const tile=$('plateTile');if(tile&&plateView==='design'){tile.innerHTML=plateSVG();fitPlate()}}
+function plateForm(){
+  const c=state.plate,f=(k,label)=>`<div class="fld"><label for="pb-${k}">${label}</label><input id="pb-${k}" type="text" maxlength="${PB_MAX[k]}" value="${esc(c[k])}" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>`,
+    opt=(key,val,label)=>`<button class="pill sm" type="button" data-pb="${key}" data-val="${val}" aria-pressed="${c[key]===val}">${label}</button>`;
+  return `<fieldset class="pb"><legend>Make it yours</legend><div class="pbrow a">${f('num','Number')}${f('top','Top text')}</div>${f('bottom','Bottom text')}<div class="pbrow b">${f('left','Left tag')}${f('right','Right tag')}</div><div class="pbopts"><div role="group" aria-label="Lettering colour"><span>Lettering</span>${opt('color','white','White')}${opt('color','silver','Silver')}</div><div role="group" aria-label="Number style"><span>Number</span>${opt('style','solid','Solid')}${opt('style','outline','Outline')}</div></div><p class="hint">Letters, numbers and . - # &amp; ! only. Custom lettering is included in the price. <button class="rm" type="button" data-pb="reset">Reset</button></p></fieldset>`;
+}
+state.plate={...PLATE0};
+
+function start(d){
+  if(d&&d.build){
+    const b=Array.isArray(d.build)?Object.fromEntries(d.build.map(i=>[i,1])):{...d.build};
+    for(const id in b)if(!P.some(p=>p.id===id)||!(b[id]>=1))delete b[id];
+    const keep=state.plate;if(d.plate){if(d.plate.color==='silver')keep.color='silver';if(d.plate.style==='outline')keep.style='outline'}
+    state={...state,...d,plate:keep,reviews:d.reviews||{},draft:d.draft||{},opts:d.opts||{},build:b,form:d.form||{},last:d.last||null};
+    if(d.plate)for(const k in PB_MAX)state.plate[k]=pbClean(d.plate[k],PB_MAX[k]);
+  }
+  if(!MAKES[state.make])state.make='all';if(!CATS.includes(state.cat))state.cat='All';
+  render();route();
+}
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
